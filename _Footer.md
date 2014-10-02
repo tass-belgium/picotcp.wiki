@@ -1,2 +1,2 @@
-**A Tass Original Production**  
+**A Tass Production**  
 [picotcp.com](http://www.picotcp.com) | [Twitter](https://twitter.com/picoTCP) | [Facebook](https://www.facebook.com/picoTCP) | [Email](info@picotcp.com)
