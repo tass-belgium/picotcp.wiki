@@ -1,4 +1,4 @@
 **Getting Started**
-* Install prerequisite packages
+* [Install prerequisite packages](prerequisite) 
     * Ubuntu
     * OpenSUSE and derivatives
