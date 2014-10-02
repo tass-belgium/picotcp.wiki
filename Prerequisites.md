@@ -20,5 +20,17 @@ $sudo zypper install check-devel
 ```
 
 # Setting up the environment
-
+1. Set your credentials if this is your first time using Git
+```
+$git config --global user.name "John Doe"
+$git config --global user.email johndoe@example.com
+```
+1. Make an account on GitHub.com (and add your public key to your profile)
+You can generate a public/private key pair with $ssh-keygen
+1. Download the source code
+``` 
+$git clone git@github.com:tass-belgium/picotcp.git
+```
+1. Once the clone is finished type **$make** to compile your picoTCP copy for the first time.
+1. You should now have the picoTCP library (libpicotcp.a) statically compiled for your own machine’s architecture under picotcp/build/lib
  
