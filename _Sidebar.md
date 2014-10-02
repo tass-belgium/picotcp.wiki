@@ -1,4 +1,5 @@
 **Getting Started**
-* [Prerequisites](Prerequisites) 
-    * [[Ubuntu|Prerequisites#Ubuntu]]
-    * [[OpenSUSE and derivatives|Prerequisites#OpenSUSE and derivatives]]
+* [Prerequisites](Prerequisites)
+    * [[Install prerequisite packages|Prerequisites#Install prerequisite packages]]
+        * [[Ubuntu|Prerequisites#Ubuntu]]
+        * [[OpenSUSE and derivatives|Prerequisites#OpenSUSE and derivatives]]
