@@ -1,1 +1,1 @@
-![](docs/wiki_images/picoTCP_logo.png)
+![](tree/master/docs/docs/wiki_images/picoTCP_logo.png)
