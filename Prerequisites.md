@@ -1,5 +1,6 @@
 The picoTCP source code is hosted on GitHub at https://github.com/tass-belgium/picotcp. The easiest way to get a hold of a copy is to use Git and make a clone. To install all requirements check out the following subsection that matches with the OS/distribution you want to use during development with picoTCP.
 
+# Install prerequisite packages
 ## Ubuntu
 ```
 $ sudo apt-get install git
@@ -17,3 +18,5 @@ $sudo zypper install libvdeplug3-devel
 $sudo zypper install libpcap-devel
 $sudo zypper install check-devel
 ```
+
+# Setting up the environment
