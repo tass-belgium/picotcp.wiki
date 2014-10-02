@@ -7,3 +7,5 @@
 * [Testing](Testing)
     * [[Unit tests|Testing#unit-tests]]
     * [[Smoke tests|Testing#smoke-tests]]
+* Running picoTCP on Linux
+* Running picoTCP on Windows
