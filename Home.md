@@ -6,6 +6,6 @@ User Manual: http://162.13.84.104/user_doc.pdf
 E-Mail: info@picotcp.com  
 Website: http://www.picotcp.com  
 GitHub: https://github.com/tass-belgium/picotcp  
-Latest stable release: https://github.com/tass-belgium/picotcp/releases
-Twitter: https://twitter.com/picoTCP  
+Latest stable release: https://github.com/tass-belgium/picotcp/releases    
+Twitter: https://twitter.com/picoTCP   
 Facebook: https://www.facebook.com/picoTCP  
