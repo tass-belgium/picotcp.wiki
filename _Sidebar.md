@@ -12,3 +12,5 @@
     * [[Example application|Running-picoTCP-on-Linux#example-application]]
 * Running picoTCP on Windows
 * Preprogrammed examples
+* Running picoTCP on an embedded target
+    * PIC24F
