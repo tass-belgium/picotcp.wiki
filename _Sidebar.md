@@ -14,4 +14,4 @@
 * [Preprogrammed examples](preprogrammed-examples)
     * [[Ping example analysis|preprogrammed-examples#ping-example-analysis]]
 * [Running picoTCP on an embedded target](Running-picoTCP-on-an-embedded-target)
-    * PIC24F
+    * [[PIC24F|Running-picoTCP-on-an-embedded-target#PIC24F]]
