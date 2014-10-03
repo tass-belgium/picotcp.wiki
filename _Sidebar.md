@@ -8,6 +8,7 @@
     * [[Unit tests|Testing#unit-tests]]
     * [[Smoke tests|Testing#smoke-tests]]
 * [Running picoTCP on Linux](Running-picoTCP-on-Linux)
+    * [[Prerequisite packages|Running-picoTCP-on-Linux#prerequisite-packages]]
     * [[Virtual devices|Running-picoTCP-on-Linux#virtual-devices]]
     * [[Example application|Running-picoTCP-on-Linux#example-application]]
 * [Running picoTCP on Windows](running-picoTCP-on-windows)
