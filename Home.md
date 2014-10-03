@@ -9,5 +9,3 @@ GitHub: https://github.com/tass-belgium/picotcp
 Latest stable release: https://github.com/tass-belgium/picotcp/releases    
 Twitter: https://twitter.com/picoTCP   
 Facebook: https://www.facebook.com/picoTCP  
-
-<iframe src="http://www.w3schools.com"></iframe>
