@@ -2,6 +2,8 @@
 
 **Getting Started**
 * [Setting up the environment](Setting-up-the-environment)
+    * [[Prerequisite packages|Setting-up-the-environmen#prerequisite-packages]]
+    * [[Building picoTCP|Setting-up-the-environmen#building-picotcp]]
 * [Testing](Testing)
     * [[Unit tests|Testing#unit-tests]]
     * [[Smoke tests|Testing#smoke-tests]]
