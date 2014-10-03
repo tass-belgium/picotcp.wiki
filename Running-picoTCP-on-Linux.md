@@ -1,6 +1,16 @@
 # Prerequisite packages
 
-blabla
+Please make sure you have the latest version of the following two packages installed on your OS:
+* vde2 
+* libvdeplug
+* libcap
+
+e.g. for Ubuntu 14.04:
+```
+$ sudo apt-get install vde2
+$ sudo apt-get install libvdeplug2-dev   
+$ sudo apt-get install libpcap0.8-dev   
+```
 
 # Virtual devices
 Sometimes you just want to mess around with some code without having hardware near at hand. picoTCP has **tun/tap** and **vde** support so it can run natively on your Linux distribution of choice without a problem! 
