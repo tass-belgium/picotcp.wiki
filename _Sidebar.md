@@ -1,7 +1,7 @@
 * [Home](Home)    
 
 **Getting Started**
-* [Prerequisites](Prerequisites)
+* [Setting up the environment](Setting-up-the-environment)
     * [[Install prerequisite packages|Prerequisites#install-prerequisite-packages]]
         * [[Ubuntu|Prerequisites#ubuntu]]
         * [[OpenSUSE and derivatives|Prerequisites#opensuse-and-derivatives]]
