@@ -1,6 +1,6 @@
 # Prerequisite packages
 
-Please make sure you have the following two packages installed on your OS:
+Please make sure you have the latest version of the following two packages installed on your OS:
 * git _(to download the picoTCP repository)_
 * check _(to run the unit tests)_
 
