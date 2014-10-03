@@ -12,6 +12,6 @@
     * [[Example application|Running-picoTCP-on-Linux#example-application]]
 * [Running picoTCP on Windows](running-picoTCP-on-windows)
 * [Preprogrammed examples](preprogrammed-examples)
-    * [[Unit tests|preprogrammed-examples#ping-example-analysis]]
+    * [[Ping example analysis|preprogrammed-examples#ping-example-analysis]]
 * Running picoTCP on an embedded target
     * PIC24F
