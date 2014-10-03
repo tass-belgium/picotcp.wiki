@@ -10,7 +10,7 @@
 * [Running picoTCP on Linux](Running-picoTCP-on-Linux)
     * [[Virtual devices|Running-picoTCP-on-Linux#virtual-devices]]
     * [[Example application|Running-picoTCP-on-Linux#example-application]]
-* [ Running picoTCP on Windows](Running-picoTCP-on-windows)
-* Preprogrammed examples
+* [Running picoTCP on Windows](Running-picoTCP-on-windows)
+* [Preprogrammed examples](preprogrammed-examples)
 * Running picoTCP on an embedded target
     * PIC24F
