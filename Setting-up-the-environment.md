@@ -1,3 +1,11 @@
+# Prerequisite packages
+
+Please make sure you have the following two packages installed on your OS:
+* git
+* check
+
+# Building picoTCP
+
 The picoTCP source code is hosted on GitHub at https://github.com/tass-belgium/picotcp. The easiest way to get a hold of a copy is to use Git and make a clone. To install all requirements check out the following subsection that matches with the OS/distribution you want to use during development with picoTCP.
 
 
