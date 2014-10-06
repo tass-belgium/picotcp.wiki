@@ -30,7 +30,7 @@ It’s time to build a simple application from the ground up. As we’re still w
 ```
 $make posix
 ```
-Now copy the **libpicotcp.a** file and the header files from the **build/** folder to your own application’s folder so we’ll be able to call functions from the library. Header files go into **include/** and our picoTCP library file goes into the **lib/ **folder.
+Now copy the **libpicotcp.a** file and the header files from the **build/** folder to your own application’s folder so we’ll be able to call functions from the library. Header files go into **include/** and our picoTCP library file goes into the **lib/** folder.
 
 Let’s make our lives a little easier by using a Makefile so we can just call $make.
 ```
