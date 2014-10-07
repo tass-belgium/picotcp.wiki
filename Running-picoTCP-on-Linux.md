@@ -1,6 +1,6 @@
 # Prerequisite packages
 
-Please make sure you have the latest version of the following two packages installed on your OS:
+Please make sure you have the latest version of the following packages installed on your OS:
 * vde2 
 * libvdeplug
 * libcap
