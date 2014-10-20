@@ -1,4 +1,6 @@
 ![](https://github.com/tass-belgium/picotcp/blob/master/docs/wiki_images/picoTCP_logo.png)
+![Jenkins autotest](http://162.13.84.104:8080/buildStatus/icon?job=PicoTCP_autotest)](https://http://162.13.84.104:8080/job/PicoTCP_autotest)
+
 
 picoTCP is the answer for a size, speed and feature conscious open source TCP/IP stack for embedded devices. It is actively being developed by TASS, part of Altran Intelligent Systems, and specialists in embedded software.
 
