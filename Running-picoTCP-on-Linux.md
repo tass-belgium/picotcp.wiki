@@ -23,7 +23,7 @@ For more info we refer to:
 https://www.kernel.org/doc/Documentation/networking/tuntap.txt    
 http://sourceforge.net/p/vde/wiki/Home/
 
-# Example application
+# Example application (outdated)
 Note: You can find all code at https://github.com/TASSDevon/pico_examples/   
 
 It’s time to build a simple application from the ground up. As we’re still working in Linux, we need to compile picoTCP for a POSIX environment. In the picoTCP folder run:
