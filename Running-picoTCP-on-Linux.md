@@ -2,8 +2,8 @@
 
 Please make sure you have the latest version of the following packages installed on your OS:
 * vde2 
-* libvdeplug(-dev)
-* libpcap(-dev)
+* libvdeplug (development files)
+* libpcap (development files)
 
 e.g. for Ubuntu 14.04:
 ```
