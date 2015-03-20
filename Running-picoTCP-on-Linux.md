@@ -3,7 +3,7 @@
 Please make sure you have the latest version of the following packages installed on your OS:
 * vde2 
 * libvdeplug
-* libcap
+* libpcap
 
 e.g. for Ubuntu 14.04:
 ```
