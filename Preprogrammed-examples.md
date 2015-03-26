@@ -1,6 +1,9 @@
 picoTCP comes with a handful of examples that run with the help of the picoapp executable. In this section we explore these applications and explain how they work. Since they require picoapp, the code of these examples can not be run standalone and so are solely to give you some insight in featureset of picoTCP.
 
-1. In the /build/test folder you’ll find picoapp.elf and its IPv6 equivalent picoapp6.elf.    
+1. In the /build/test folder you’ll find picoapp.elf and its IPv6 equivalent picoapp6.elf. To build the binary, do
+   ```
+   $sudo make test
+   ```    
 1. You can run examples from the ./test/examples/ folder with a TUN device. Try ping with      
    ```
    $sudo ./picoapp.elf --tun myTUN:192.168.13.37:255.255.255.0 --app ping:192.168.13.37
