@@ -1,6 +1,6 @@
 picoTCP comes with a handful of examples that run with the help of the picoapp executable. In this section we explore these applications and explain how they work. Since they require picoapp, the code of these examples can not be run standalone and so are solely to give you some insight in featureset of picoTCP.
 
-1. In the /build/test folder you’ll find picoapp.elf and its IPv6 equivalent picoapp6.elf. To build the binary, do
+1. In the /build/test folder you’ll find picoapp.elf and its IPv6 equivalent picoapp6.elf. To build the binary, do      
    ```
    $sudo make test
    ```    
