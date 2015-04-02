@@ -3,6 +3,7 @@
 **Getting Started**
 * [Setting up the environment](Setting-up-the-environment)
     * [[Prerequisite packages|Setting-up-the-environment#prerequisite-packages]]
+    * [[Getting picoTCP|Setting-up-the-environment#getting-picotcp]]
     * [[Building picoTCP|Setting-up-the-environment#building-picotcp]]
 * [Testing](Testing)
     * [[Unit tests|Testing#unit-tests]]
