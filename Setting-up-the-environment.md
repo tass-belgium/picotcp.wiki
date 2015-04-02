@@ -10,24 +10,25 @@ sudo apt-get install git
 sudo apt-get install check
 ```
 
+# Get picoTCP
+
+The picoTCP source code is hosted on GitHub at https://github.com/tass-belgium/picotcp. The easiest way to get a hold of a copy is to use Git and make a clone:
+
+```
+$ git clone https://github.com/tass-belgium/picotcp
+```
+
+Or if you have a github account setup with a ssh public key:
+
+``` 
+$ git clone git@github.com:tass-belgium/picotcp.git
+```
+
 # Building picoTCP
 
-The picoTCP source code is hosted on GitHub at https://github.com/tass-belgium/picotcp. The easiest way to get a hold of a copy is to use Git and make a clone. To install all requirements check out the following subsection that matches with the OS/distribution you want to use during development with picoTCP.
-
-
-Set your credentials if this is your first time using git:   
+Make sure you are in the picoTCP directory and compile picoTCP with:
 ```
-$git config --global user.name "John Doe"
-$git config --global user.email johndoe@example.com
-```
-Make an account on GitHub.com (and add your public key to your profile). You can generate a public/private key pair with **$ssh-keygen**.             
-Download the source code:    
-``` 
-$git clone git@github.com:tass-belgium/picotcp.git
-```
-Compile picoTCP:
-```
-$make
+$ make
 ```   
 You should now have the picoTCP library **(libpicotcp.a)** statically compiled for your own machine’s architecture under **picotcp/build/lib**.      
  
