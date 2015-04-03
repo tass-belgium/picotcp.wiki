@@ -18,7 +18,7 @@ The picoTCP source code is hosted on GitHub at https://github.com/tass-belgium/p
 $ git clone https://github.com/tass-belgium/picotcp
 ```
 
-Or if you have a github account setup with a ssh public key:
+Or if you have a github account setup with a ssh public key (recommended):
 
 ``` 
 $ git clone git@github.com:tass-belgium/picotcp.git
