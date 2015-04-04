@@ -3,13 +3,13 @@ We spend a lot of time making sure the code produces reliable software, but donâ
 # Unit tests
 To compile and run the unit tests:
 ```
-$make units ARCH=faulty
-$./test/units.sh
+$ make units ARCH=faulty
+$ ./test/units.sh
 ```
 # Smoke tests
 There are smoke tests as well, these make use of the virtual runnable picoapp with a VDE plug as ethernet driver. Thereâ€™s a test script that runs multiple instances of picoTCP powered picoapps that will communicate with each other through the VDE plugs. Build and run with:
 
 ```
-$make test && make lib
-$sudo ./test/autotest.sh
+$ make test && make lib
+$ sudo ./test/autotest.sh
 ```
