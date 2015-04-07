@@ -1,6 +1,6 @@
 ![](https://github.com/tass-belgium/picotcp/blob/master/docs/wiki_images/picoTCP_logo.png)
 
-picoTCP is the answer for a size, speed and feature conscious open source TCP/IP stack for embedded devices. It is actively being developed by TASS, part of Altran Intelligent Systems, and specialists in embedded software.
+picoTCP is the answer for a size, speed and feature conscious open source TCP/IP stack for embedded devices. It is actively being developed by Intelligent Systems / Altran, and specialists in embedded software.
 
 # Learn
 This is your place to start with picoTCP. Once you went through our getting started guide (on the right) you will be a picoTCP expert in no time. Try out the examples, get started on your own platform and connect your device to the internet!
