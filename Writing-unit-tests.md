@@ -1,4 +1,4 @@
-## How to build
+## How to build and run the existing tests
 See [Setting up the environment](prerequisite-packages) and [Testing/Unit Tests](unit-tests)
 
 ## Concept
@@ -106,6 +106,14 @@ int main(void)
     return fails;
 }
 ```
+## Conditional assertions
+
+The Check library supports a number of interfaces for evaluating the test cases. picoTCP's team favourite are
+```
+fail_if(condition [,error_message]);
+fail_unless(condition [,error_messages]);
+```
+The result is the same, but of course the logic is inverted between the two cases.
 
 ## Mocking
 Some functions in picoTCP can be mocked, meaning that they are defined as weak symbols in the testing environment. These functions are those defined with the modifier MOCKABLE in front.
@@ -149,3 +157,25 @@ with:
 ```
 
 The unit test function can now be completed.
+
+## Compiling 
+In the main Makefile, under the target units:, add a new line to compile and link your unit test. If the test uses functions from the stack library, be sure to add the libpicotcp.a to the linking process.
+In order to compile modunit_pico_poke.c into a modunit_poke.elf binary, one would add:
+
+```
+    @$(CC) -o $(PREFIX)/test/modunit_poke.elf $(CFLAGS) -I. test/unit/modunit_pico_poke.c  -lcheck -lm -pthread -lrt $(UNITS_OBJ) $(PREFIX)/lib/libpicotcp.a
+```
+
+on the bottom of the Makefile units: target.
+
+## Running in the CI
+The main script to run the unit tests is located in test/units.sh. In order to integrate the new unit test, add a line like
+```
+./build/test/modunit_poke.elf || exit 1
+```
+among the existing tests.
+
+
+
+
+
