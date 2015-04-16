@@ -109,4 +109,43 @@ int main(void)
 
 ## Mocking
 Some functions in picoTCP can be mocked, meaning that they are defined as weak symbols in the testing environment. These functions are those defined with the modifier MOCKABLE in front.
-This is the case of the pico_socket_sendto() function, which is often useful to check the payload that is being transmitted by the module under test to the socket interface.
+This is the case of the pico_socket_sendto() function, which is often useful to check the payload that is being transmitted by the module under test to the socket interface. The function is indeed defined in stack/pico_socket.c with the signature:
+```
+int MOCKABLE pico_socket_sendto(struct pico_socket *s, const void *buf, const int len, void *dst, uint16_t remote_port)
+```
+
+In our poke_test case, we can define a mock of this function, which will allow calling the sockets even if the stack is not initialized or ticking.
+
+```
+static int sendto_mock_called = 0;
+
+int pico_socket_sendto(struct pico_socket *s, const void *buf, const int len, void *dst, uint16_t remote_port)
+{
+   sendto_mock_called++;
+   return len;
+}
+```
+
+In this particular case, several use cases can be tested in the unit test function created by the script. Let's replace the TODO comment
+```
+   /* TODO: test this: static int do_pico_poke(char *msg, int len) */
+```
+
+with:
+
+```
+   /* Use case 0: normal call */
+   sendto_mock_called = 0;
+   fail_if(pico_poke("Hello", 5) != 5); /* Assert appropriate return value (len) */
+   fail_if(sendto_mock_called != 1);  /* Assert that sendto has been called exactly once */
+   
+   /*Use case 1: NULL msg */
+   sendto_mock_called = 0;
+   fail_if(pico_poke(NULL, 3) != -1); /* Assert expected fail */
+   fail_if(pico_err != PICO_ERR_EINVAL ); /* Assert expected error code */
+   fail_if(sendto_mock_called != 0);  /* Assert that sendto has not been called */
+
+   /* etc ... */
+```
+
+The unit test function can now be completed.
