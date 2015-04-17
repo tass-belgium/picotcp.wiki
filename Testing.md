@@ -6,6 +6,9 @@ To compile and run the unit tests:
 $ make units ARCH=faulty
 $ ./test/units.sh
 ```
+
+Looking for a guide on how to write new unit tests? See the wiki section [Writing-unit-tests](Writing-unit-tests).
+
 # Smoke tests
 There are smoke tests as well, these make use of the virtual runnable picoapp with a VDE plug as ethernet driver. There’s a test script that runs multiple instances of picoTCP powered picoapps that will communicate with each other through the VDE plugs. Build and run with:
 
