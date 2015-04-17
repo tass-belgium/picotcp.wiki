@@ -175,7 +175,7 @@ The main script to run the unit tests is located in test/units.sh. In order to i
 ```
 among the existing tests.
 
-
+This will ensure that the unit test is run by Jenkins upon each future commit, and you can get a report on regressions whenever the module is changed.
 
 
 
