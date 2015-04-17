@@ -9,7 +9,7 @@ The first version of the unit test platform is maintained in a single file: test
 ## Unit test creation
 Unit tests for modules are implemented in their own test/unit/modunit_$(MODULENAME).c file. This file can be created automatically using the script mkunits.sh.
 
-Suppose that we just created a simple picotcp module, which exports a function that broadcasts one udp datagram to port 555.
+Suppose that we just created a simple picoTCP module, which exports a function that broadcasts one udp datagram to port 555.
 
 ```
 /* pico_poke.c */
