@@ -7,12 +7,12 @@ This is your place to start with picoTCP. Once you went through our getting star
 
 # picoTCP on the internet
 
-User Manual: http://docs.picotcp.com/user_doc.pdf
-E-Mail: info@picotcp.com  
-Website: http://www.picotcp.com  
-Jenkins: http://jenkins.picotcp.com:8080
-TICS: http://tics.picotcp.com:42506/TIOBEPortal/TICS
-GitHub: https://github.com/tass-belgium/picotcp  
-Latest stable release: https://github.com/tass-belgium/picotcp/releases    
-Twitter: https://twitter.com/picoTCP   
-Facebook: https://www.facebook.com/picoTCP  
+* User Manual: http://docs.picotcp.com/user_doc.pdf
+* E-Mail: info@picotcp.com  
+* Website: http://www.picotcp.com  
+* Jenkins: http://jenkins.picotcp.com:8080
+* TICS: http://tics.picotcp.com:42506/TIOBEPortal/TICS
+* GitHub: https://github.com/tass-belgium/picotcp  
+* Latest stable release: https://github.com/tass-belgium/picotcp/releases    
+* Twitter: https://twitter.com/picoTCP   
+* Facebook: https://www.facebook.com/picoTCP  
