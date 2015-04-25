@@ -11,7 +11,7 @@ User Manual: http://docs.picotcp.com/user_doc.pdf
 E-Mail: info@picotcp.com  
 Website: http://www.picotcp.com  
 Jenkins: http://jenkins.picotcp.com:8080
-TICS: http://tics.picotcp.com:42506/TIOBEPortal/TICS/
+TICS: http://tics.picotcp.com:42506/TIOBEPortal/TICS
 GitHub: https://github.com/tass-belgium/picotcp  
 Latest stable release: https://github.com/tass-belgium/picotcp/releases    
 Twitter: https://twitter.com/picoTCP   
