@@ -1,4 +1,4 @@
-We spend a lot of time making sure the code produces reliable software, but don’t take our word for it, explore our tests and execute them to see if the current codebase passes! The unit tests are constructed with help of the **Check framework**. If you’re interested in the entire QA and testing process you can read about it in the picoTCP testing article on our website. Let’s dive in!
+We spend a lot of time making sure the code produces reliable software, but don’t take our word for it, explore our tests and execute them to see if the current codebase passes! The unit tests are constructed with help of the **Check framework**. If you’re interested in the entire QA and testing process you can read about it in the [picoTCP testing article](http://www.picotcp.com/picotcp-testing) on our website. Let’s dive in!
 
 # Unit tests
 To compile and run the unit tests:
