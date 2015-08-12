@@ -9,7 +9,7 @@ sudo apt-get install check:i386 vde2:i386 libvdeplug2-dev:i386 libpcap0.8-dev:i3
 # Unit tests
 To compile and run the unit tests:
 ```
-$ make units ARCH=faulty PLATFORM_CFLAGS=-m32
+$ make clean; make units ARCH=faulty PLATFORM_CFLAGS=-m32
 $ ./test/units.sh
 ```
 
@@ -19,6 +19,6 @@ Looking for a guide on how to write new unit tests? See the wiki section [Writin
 There are smoke tests as well, these make use of the virtual runnable picoapp with a VDE plug as ethernet driver. There’s a test script that runs multiple instances of picoTCP powered picoapps that will communicate with each other through the VDE plugs. Build and run with:
 
 ```
-$ make test PLATFORM_CFLAGS=-m32 && make lib PLATFORM_CFLAGS=-m32
+$ make clean; make test PLATFORM_CFLAGS=-m32 && make lib PLATFORM_CFLAGS=-m32
 $ sudo ./test/autotest.sh
 ```
