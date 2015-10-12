@@ -10,6 +10,13 @@ sudo apt-get install git
 sudo apt-get install check
 ```
 
+e.g. for Fedora:
+```
+sudo dnf install git
+sudo dnf install check-devel
+sudo dnf install libasan.x86_64
+```
+
 # Get picoTCP
 
 The picoTCP source code is hosted on GitHub at https://github.com/tass-belgium/picotcp. The easiest way to get a hold of a copy is to use Git and make a clone:
