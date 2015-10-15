@@ -3,4 +3,4 @@ To confirm your signature of the [PicoTCP Contributor License Agreement (CLA)](T
 The timestamp is sent by the CLA form. Please don't modify this page until you have signed the CLA.
 
 ===
-- timestamp | GitHub Username
+- timestamp | GitHub Account
