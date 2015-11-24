@@ -10,6 +10,7 @@ e.g. for Ubuntu 14.04:
 $ sudo apt-get install vde2
 $ sudo apt-get install libvdeplug2-dev   
 $ sudo apt-get install libpcap0.8-dev   
+$ sudo apt-get install openvpn
 ```
 e.g. for OpenSUSE and derivatives
 ```
