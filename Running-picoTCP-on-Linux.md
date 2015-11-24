@@ -33,6 +33,7 @@ Note: You can find all code at https://github.com/TASSDevon/pico_examples/
 It’s time to build a simple application from the ground up. As we’re still working in Linux, we need to compile picoTCP for a POSIX environment. In the picoTCP folder run:
 ```
 $make posix
+$make
 ```
 Now copy the **libpicotcp.a** file and the header files from the **build/** folder to your own application’s folder so we’ll be able to call functions from the library. Header files go into **include/** and our picoTCP library file goes into the **lib/** folder.
 
