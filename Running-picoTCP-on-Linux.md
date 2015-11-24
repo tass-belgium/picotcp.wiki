@@ -102,6 +102,7 @@ $sudo ./picoTest
 ```
 And type the following in a second terminal:
 ```
+$sudo openvpn -mktun --dev tun0
 $sudo ifconfig tun0 192.168.5.1/24
 $ping 192.168.5.10
 ```
