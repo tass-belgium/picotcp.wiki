@@ -7,6 +7,7 @@ In this section the architecture of the stack is described, from the core data s
 ### Protocols
 
 A TCP/IP stack is made of layers, each one represented by a protocol. The main structure representing a protocol in picoTCP is the structure pico_protocol defined in pico_protocols.h.
+  
 
     struct pico_protocol {
         char name[MAX_PROTOCOL_NAME];
