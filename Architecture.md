@@ -36,7 +36,7 @@ layer is an identifier of the OSI layer where the protocol belongs to. For conve
 
 
     
-    static struct pico_frame *pico_ipv4_alloc(struct pico_protocol *self, uint16_t size)
+`    static struct pico_frame *pico_ipv4_alloc(struct pico_protocol *self, uint16_t size)
     {
         struct pico_frame *f =  pico_frame_alloc(size + PICO_SIZE_IP4HDR + PICO_SIZE_ETHHDR);
         IGNORE_PARAMETER(self);
@@ -50,4 +50,4 @@ layer is an identifier of the OSI layer where the protocol belongs to. For conve
         f->len =  size + PICO_SIZE_IP4HDR;
         return f;
     }
-    
+    `
