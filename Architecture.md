@@ -34,7 +34,13 @@ layer is an identifier of the OSI layer where the protocol belongs to. For conve
 
 * **alloc**  is a pointer to the function, provided by the protocol, that offers the capability of allocating outgoing frames at this level, which would take into account all the protocols overhead in the stack. This function is only mandatory if the top layers utilize a generic function for the frame allocation in the bottom layers. For example, in order to allocate an outgoing IP frame, the IPv4 protocol implementation associates this pointer to a function called **pico_ipv4_alloc**, which takes into account the overhead of the IPv4 header and the possible underlying datalink headers.
 
-`
+  
+.
+
+
+
+
+
     static struct pico_frame *pico_ipv4_alloc(struct pico_protocol *self, uint16_t size)
     {
         struct pico_frame *f =  pico_frame_alloc(size + PICO_SIZE_IP4HDR + PICO_SIZE_ETHHDR);
@@ -49,5 +55,11 @@ layer is an identifier of the OSI layer where the protocol belongs to. For conve
         f->len =  size + PICO_SIZE_IP4HDR;
         return f;
     }
-`
+
+* The **push** function pointer is the entry point for the upper layers to communicate that a new frame needs to be enqueued for transmission. The protocol can perform all the needed checks in this function, prepend information in the header, and decide whether or not it is the case to enqueue the packet for later transmission - or have the frame processed inline to its next destination.
+
+* **process_in** and **process_out**  are the two entry point from the stack internal scheduler. These functions will be called at regular intervals when the protocol is registered to the stack. The goal of these functions is to get rid of the frames in the queues **q_in** and **q_out** respectively, and forward them to their next destinations.
+
+
+
 
