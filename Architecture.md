@@ -37,10 +37,8 @@ layer is an identifier of the OSI layer where the protocol belongs to. For conve
     {
         struct pico_frame *f =  pico_frame_alloc(size + PICO_SIZE_IP4HDR + PICO_SIZE_ETHHDR);
         IGNORE_PARAMETER(self);
-    
         if (!f)
             return NULL;
-    
         f->datalink_hdr = f->buffer;
         f->net_hdr = f->buffer + PICO_SIZE_ETHHDR;
         f->net_len = PICO_SIZE_IP4HDR;
