@@ -63,5 +63,26 @@ layer is an identifier of the OSI layer where the protocol belongs to. For conve
 In order to add a new protocol to the stack, a new instance of the structure pico_protocol needs to be filled in, and then the API function pico_protocol_init can be called. From that moment on, the protocol is part of the stack and can start to interact with the other components.
 
 ## Device drivers
-Similarly, the stack accepts the registration of another type of module, describing a device driver, that can be attached to the stack. The pico_device structure is described in pico_device.h as follows:
+Similarly, the stack accepts the registration of another type of module, describing a device driver, that can be attached to the stack. The **pico_device** structure is described in **pico_device.h** as follows:
+
+    struct pico_device {
+        char name[MAX_DEVICE_NAME];
+        uint32_t hash;
+        uint32_t overhead;
+        uint32_t mtu;
+        struct pico_ethdev *eth; /* Null if non-ethernet */
+        struct pico_queue *q_in;
+        struct pico_queue *q_out;
+        int (*link_state)(struct pico_device *self);
+        int (*send)(struct pico_device *self, void *buf, int len); /* Send function. Return 0 if busy */
+        int (*poll)(struct pico_device *self, int loop_score);
+        void (*destroy)(struct pico_device *self);
+        int (*dsr)(struct pico_device *self, int loop_score);
+        int __serving_interrupt;
+        /* used to signal the upper layer the number of events arrived since the last processing */
+        volatile int eventCnt;
+      #ifdef PICO_SUPPORT_IPV6
+        struct pico_nd_hostvars hostvars;
+      #endif
+    };
 
