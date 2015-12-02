@@ -1,5 +1,3 @@
-# Architecture
-
 In this section the architecture of the stack is described, from the core data structures to the functional flow.
 
 ## Main data types
@@ -60,6 +58,6 @@ layer is an identifier of the OSI layer where the protocol belongs to. For conve
 
 * **process_in** and **process_out**  are the two entry point from the stack internal scheduler. These functions will be called at regular intervals when the protocol is registered to the stack. The goal of these functions is to get rid of the frames in the queues **q_in** and **q_out** respectively, and forward them to their next destinations.
 
-
+* The **get_mtu** hook is not mandatory, and can be used to enforce a maximum packet size for the outgoing packets that cross the layer. If your protocol works with a certain packet or frame size, this field might be useful to propagate this information along the stack.
 
 
