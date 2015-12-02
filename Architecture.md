@@ -8,7 +8,8 @@ In this section the architecture of the stack is described, from the core data s
 
 A TCP/IP stack is made of layers, each one represented by a protocol. The main structure representing a protocol in picoTCP is the structure pico_protocol defined in pico_protocols.h.
 
-`struct pico_protocol {
+`
+struct pico_protocol {
     char name[MAX_PROTOCOL_NAME];
     uint32_t hash;
     enum pico_layer layer;
@@ -20,7 +21,8 @@ A TCP/IP stack is made of layers, each one represented by a protocol. The main s
     int (*process_out)(struct pico_protocol *self, struct pico_frame *p);  /* Send loop. */
     int (*process_in)(struct pico_protocol *self, struct pico_frame *p);  /* Recv loop. */
     uint16_t (*get_mtu)(struct pico_protocol *self);
-}`
+}
+`
 
 Here is a brief description of the fields:
 * **name** contains a unique name used to identify the protocol implementation. Values for this fields look like “ipv4” or “tcp”
