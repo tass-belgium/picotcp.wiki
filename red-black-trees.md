@@ -10,16 +10,16 @@ Creating a tree consists first of all in identifying the type that will be store
     }
 
 Once the compare function has been defined, an empty tree can be initialized via the macro PICO_TREE_DECLARE. The first argument is the name of the tree that can be referenced by other functions later on, the second argument is in fact the compare function previously defined. From this moment on, the tree can be accessed via the API functions:
-pico_tree_insert - insert a new element in the tree, respecting the order
-pico_tree_delete - remove the given element from the tree
-pico_tree_findKey - given a sample element (which must work with your compare function) find an occurrence of an identical node in the tree
-pico_tree_drop - empty a tree by removing all its nodes
-pico_tree_empty -  check if the tree is currently empty
+ * **pico_tree_insert** - insert a new element in the tree, respecting the order
+ * **pico_tree_delete** - remove the given element from the tree
+ * **pico_tree_findKey** - given a sample element (which must work with your compare function) find an occurrence of an identical node in the tree
+ * **pico_tree_drop** - empty a tree by removing all its nodes
+ * **pico_tree_empty** -  check if the tree is currently empty
 
 And the following iterator macros, able to provide a loop over all the elements in a tree:
-pico_tree_foreach
-pico_tree_foreach_reverse
-pico_tree_foreach_safe
-pico_tree_foreach_reverse_safe
+ * **pico_tree_foreach**
+ * **pico_tree_foreach_reverse**
+ * **pico_tree_foreach_safe**
+ * **pico_tree_foreach_reverse_safe**
 
-Respectively used to visit all the nodes in a tree in their natural order, in their reverse order, in the natural order allowing deletions along the path, and in the reverse order allowing deletions. The “safe” version of the two iterators require an additional temporary pico_tree_node argument, but will allow to call pico_tree_delete without any side effects to the iterator itself. While the non-safe versions are faster and easier to use, consider using the safe version of the macros every time your code foresees a deletion within the loop.
+Respectively used to visit all the nodes in a tree in their natural order, in their reverse order, in the natural order allowing deletions along the path, and in the reverse order allowing deletions. The “safe” version of the two iterators require an additional temporary *pico_tree_node* argument, but will allow to call *pico_tree_delete* without any side effects to the iterator itself. While the non-safe versions are faster and easier to use, consider using the safe version of the macros every time your code foresees a deletion within the loop.
