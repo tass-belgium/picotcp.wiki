@@ -23,4 +23,9 @@
      * [Protocols](protocols)
      * [Device Drivers](device-drivers)
      * [Sockets](sockets)
+     * [Packets and Frames](packets-and-frames)
+ * [Data structures]
+     * [Queues](queues)
+     * [Red-black trees](red-black-trees)
+     * [Binary heaps](binary-heaps)
  * [Writing Unit Tests](writing-unit-tests)
