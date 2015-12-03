@@ -24,7 +24,7 @@
      * [Device Drivers](device-drivers)
      * [Sockets](sockets)
      * [Packets and Frames](packets-and-frames)
- * [Data structures]
+ * [Data structures](data-structures)
      * [Queues](queues)
      * [Red-black trees](red-black-trees)
      * [Binary heaps](binary-heaps)
