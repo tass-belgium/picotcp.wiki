@@ -18,5 +18,10 @@ This is the interface exported to all the modules to allocate, deallocate and co
 pico_frame_copy - creates a new frame descriptor, associated to the same buffer as the original frame. Usage_count is increased by one, while all other fields are copied from the original frame.
  * **pico_frame_deepcopy** - creates a physical copy of the frame descriptor and its buffer. This is only useful when both frames content has to be modified. All the internal pointers of the newly created frame are adapted to the new buffer. The usage_count of the original frame is left untouched, and the one of the new frame is set to 1.
  * **pico_frame_discard** - informs the allocator that the specific frame descriptor is not in use any more. The descriptor itself gets freed, and the usage_count of the buffer is decreased by one. Whenever usage_count  reaches zero, the frame content is not in use by any descriptor, so it gets freed automatically.
+
  * **pico_frame_alloc_skeleton** - creates a new empty frame descriptor, associated with no buffer. Creating a skeleton is only useful when we want to attach a specific, pre-existing buffer to it. An extra flag argument extbuf can be set to one to indicate that the frame content will not be automatically freed when the buffer’s usage_count reaches zero. Instead, the function associated to the notify_free function pointer will be called in this occurrence, so that the external buffer can be freed by the programmer.
  * **pico_frame_skeleton_set_buffer** - given a pre-allocated skeleton, associates a specific memory area as the buffer for it. Useful to associate an actual content to the frame descriptor after this one has been created using **pico_frame_alloc_skeleton**.
+
+The internal pointers and lengths in the frame are used from within the stack in both directions to indicate the beginning and the end of the portion of the frame that is related with a specific protocol. For example, a UDP/IP frame being transported over Ethernet, may look like this:
+
+
