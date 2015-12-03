@@ -26,4 +26,4 @@ The internal pointers and lengths in the frame are used from within the stack in
 
 ![Pico Frame diagram](https://raw.githubusercontent.com/tass-belgium/picotcp/master/docs/wiki_images/pico_frame.png)
 
-Any frame operation that modifies the buffer address (like for instance pico_frame_grow) must take into account updating all the other internal pointers accordingly.
+Any frame operation that modifies the buffer address (like for instance **pico_frame_grow**) must take into account updating all the other internal pointers accordingly.
