@@ -1,4 +1,3 @@
-## Device drivers
 Similarly to what it happens for protocols, the stack accepts the registration of another type of module, describing a device driver, that can be attached to the stack. The **pico_device** structure is described in **pico_device.h** as follows:
 
     struct pico_device {
