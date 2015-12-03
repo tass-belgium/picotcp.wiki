@@ -24,4 +24,4 @@ pico_frame_copy - creates a new frame descriptor, associated to the same buffer 
 
 The internal pointers and lengths in the frame are used from within the stack in both directions to indicate the beginning and the end of the portion of the frame that is related with a specific protocol. For example, a UDP/IP frame being transported over Ethernet, may look like this:
 
-
+![Pico Frame diagram](https://raw.githubusercontent.com/tass-belgium/picotcp/master/docs/wiki_images/pico_frame.png)
