@@ -22,4 +22,5 @@
  * [Architecture](architecture)
      * [Protocols](protocols)
      * [Device Drivers](device-drivers)
+     * [Sockets](sockets)
  * [Writing Unit Tests](writing-unit-tests)
