@@ -20,4 +20,6 @@
  
 **Development**
  * [Architecture](architecture)
+     * [Protocols](protocols)
+     * [Device Drivers](device-drivers)
  * [Writing Unit Tests](writing-unit-tests)
