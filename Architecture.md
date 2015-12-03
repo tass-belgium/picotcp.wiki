@@ -2,7 +2,7 @@ In this section the architecture of the stack is described, from the core data s
 
 ## Main data types
 
-[Protocols](protocols)
-[Device Drivers](device-drivers)
+ * [Protocols](protocols)
+ * [Device Drivers](device-drivers)
 
 
