@@ -8,4 +8,4 @@ More about the internal design:
  * [Modules initialization](modules-initialization)
  * [Timers](timers)
  * [Scheduler internals](scheduler-internals)
-     * [Receiving frames](receiving-frames)
+ * [Receiving frames](receiving-frames)
