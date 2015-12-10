@@ -5,7 +5,7 @@ picoTCP internal design follows the Petri net model to transfer the frames among
 Each module can keep a reference copy of the frame for later use. An example of this is the TCP socket queue, which needs to keep a copy of the segments it sends until the frame containing the segment is acknowledged by the remote endpoint. Usage count in the frame structure allows each module to discard the frames, facilitating the management of the lifetime of the frames throughout the stack.
 
 More about the internal design:
-     * [Modules initialization](modules-initialization)
-     * [Timers](timers)
-     * [Scheduler internals](scheduler-internals)
+ * [Modules initialization](modules-initialization)
+ * [Timers](timers)
+ * [Scheduler internals](scheduler-internals)
      * [Receiving frames](receiving-frames)
