@@ -53,5 +53,9 @@ layer is an identifier of the OSI layer where the protocol belongs to. For conve
 In order to add a new protocol to the stack, a new instance of the structure pico_protocol needs to be filled in, and then the API function pico_protocol_init can be called. From that moment on, the protocol is part of the stack and can start to interact with the other components.
 
 
-## Protocol output: diagram
+### Protocol output: diagram
 ![](https://github.com/tass-belgium/picotcp/blob/master/docs/wiki_images/Protocol_output.png)
+
+
+## Protocol input: diagram
+![](https://github.com/tass-belgium/picotcp/blob/master/docs/wiki_images/Protocol_input.png)
