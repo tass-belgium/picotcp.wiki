@@ -14,9 +14,12 @@ The size specified in the frame allocation is stored in **buffer_len**, and the 
 This is the interface exported to all the modules to allocate, deallocate and copy the frames:
 
  * **pico_frame_alloc** - allocates a new frame and its content of a given size. The size is stored automatically in the buffer_len, and the usage_count of the frame buffer object is set to 1. From this point on, the frame can be used by any module
- * **pico_frame_grow** - given a frame and a new size, the buffer is reallocated to fit its new given size. All the internal pointers are updated to point to the new memory if this differs from the previously allocated one. 
-pico_frame_copy - creates a new frame descriptor, associated to the same buffer as the original frame. Usage_count is increased by one, while all other fields are copied from the original frame.
+
+ * **pico_frame_grow** - given a frame and a new size, the buffer is reallocated to fit its new given size. All the internal pointers are updated to point to the new memory if this differs from the previously allocated one.
+pico_frame_copy - creates a new frame descriptor, associated to the same buffer as the original frame. Usage_count is increased by one, while all other fields are copied from the original frame. 
+
  * **pico_frame_deepcopy** - creates a physical copy of the frame descriptor and its buffer. This is only useful when both frames content has to be modified. All the internal pointers of the newly created frame are adapted to the new buffer. The usage_count of the original frame is left untouched, and the one of the new frame is set to 1.
+
  * **pico_frame_discard** - informs the allocator that the specific frame descriptor is not in use any more. The descriptor itself gets freed, and the usage_count of the buffer is decreased by one. Whenever usage_count  reaches zero, the frame content is not in use by any descriptor, so it gets freed automatically.
 
  * **pico_frame_alloc_skeleton** - creates a new empty frame descriptor, associated with no buffer. Creating a skeleton is only useful when we want to attach a specific, pre-existing buffer to it. An extra flag argument extbuf can be set to one to indicate that the frame content will not be automatically freed when the buffer’s usage_count reaches zero. Instead, the function associated to the notify_free function pointer will be called in this occurrence, so that the external buffer can be freed by the programmer.
