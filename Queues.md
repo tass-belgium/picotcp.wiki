@@ -1,4 +1,4 @@
-picoTCP’s queues are thread-safe, fifo structures associated to the pico_frame type. As mentioned in [Packets and Frames](https://github.com/tass-belgium/picotcp/wiki/packets-and-frames), every frame can be part of (at most) one queue at a given time, meaning that every frame descriptor can at most belong to one specific queue. Queues are the center of the communication among modules, both protocols and drivers base their frame processing on this kind of structure.
+picoTCP’s queues are thread-safe, fifo structures associated to the pico_frame type. As mentioned in [Packets and Frames](../packets-and-frames), every frame can be part of (at most) one queue at a given time, meaning that every frame descriptor can at most belong to one specific queue. Queues are the center of the communication among modules, both protocols and drivers base their frame processing on this kind of structure.
 The API provided to the picoTCP module developer is the following:
  * Creating a queue: just create a new instance of the **pico_queue** structure. All the values are initially zero, unless you want to use explicit limits.
  * Adding a frame to a queue: **pico_enqueue**
