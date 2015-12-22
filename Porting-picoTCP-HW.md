@@ -84,8 +84,10 @@ file,  the  same  way  it  is  done  for  the  existing  architectures,  using  
 additional preprocessor elif block:
 
 ```C
+/* ... */
 #elif defined FOOBAR
 #include "arch/pico_foobar.h"
+/* ... */
 ```
 
 From this point on,  it is sufficient to define a preprocessor variable with the keyword chosen
@@ -100,7 +102,7 @@ arch-specific header included:
 
 ```Makefile
 ifeq ($(ARCH),foobar)
-CFLAGS+=-mcustom-foobar-code -DFOOBAR
+    CFLAGS+=-mcustom-foobar-code -DFOOBAR
 endif
 ```
 
