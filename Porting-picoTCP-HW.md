@@ -16,5 +16,12 @@ from the target.  Briefly, the interface needed for the stack to run is composed
  * A stable, monotonic time source variable, in milliseconds, to update internal timers
 
 For the memory allocation interface, two symbols have to be defined by the system:
- * ```C void *pico_zalloc(uint32_t size) ``` - memory allocator that allocates an object of the given `size` and set its content to 0
- * ```C void pico_free(void *ptr) ``` - memory deallocator
+ * ```C 
+void *pico_zalloc(uint32_t size) 
+``` 
+- memory allocator that allocates an object of the given `size` and set its content to 0
+
+ * ```C 
+void pico_free(void *ptr) 
+``` 
+- memory deallocator
