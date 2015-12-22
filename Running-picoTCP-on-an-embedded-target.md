@@ -10,23 +10,23 @@ required to compile the protocol in a library (the default Makefile target) is t
 Where `MAKEARG` is a set of zero or more of the following:
 
 | Make argument | Possible values | Default value | Description |
-| -- | -- | -- | -- |
-| ADDRESS$\_$SANITIZER | 0,1 | 1 | ...  |
+| --- | --- | --- | --- |
+| ADDRESS_SANITIZER | 0,1 | 1 | ...  |
 | AODV | 0,1 | 1 | ...  |
 | CRC | 0,1 | 1 | If enabled, CRC values are validated at IP and transport layer.  |
-| CROSS$\_$COMPILE | compiler prefix |  | Use a cross compile prefix when calling the binaries needed to build.  |
+| CROSS_COMPILE | compiler prefix |  | Use a cross compile prefix when calling the binaries needed to build.  |
 | CYASSL | 0,1 | 0 | ...  |
 | DEBUG | 0,1 | 1 | When enabled (=1), the resulting library will contain debug symbols. The size of the library will be much larger than the production build, but it will be possible to run the stack into a debugger to inspect its behaviour. When the option is disabled (=0), the library will be optimized for size in flash, resulting in a smaller binary to be used in production. |
 | DEVLOOP | 0,1 | 1 | If enabled, a loopback device will be added to the stack, and can be configured to run local traffic.  |
-| DHCP$\_$CLIENT | 0,1 | 1 | When activated, it will be possible to get the IP address for network devices automatically, when a DHCP server is present on the network.  |
-| DHCP$\_$SERVER | 0,1 | 1 | If activated, it will be possible to run a small DHCP server to provide addresses for automatic configuration to the other hosts in the network.  |
-| DNS$\_$CLIENT | 0,1 | 1 | This feature is required to resolve host names into IP addresses and vice-versa.  |
-| DNS$\_$SD | 0,1 | 1 | If enabled, it is possible to register services on the network via Multicast DNS.  |
+| DHCP_CLIENT | 0,1 | 1 | When activated, it will be possible to get the IP address for network devices automatically, when a DHCP server is present on the network.  |
+| DHCP_SERVER | 0,1 | 1 | If activated, it will be possible to run a small DHCP server to provide addresses for automatic configuration to the other hosts in the network.  |
+| DNS_CLIENT | 0,1 | 1 | This feature is required to resolve host names into IP addresses and vice-versa.  |
+| DNS_SD | 0,1 | 1 | If enabled, it is possible to register services on the network via Multicast DNS.  |
 | ENDIAN | little, big  | little | Force to build against little-endian or big-endian architecture. |
 | ETH | 0,1 | 1 | ...  |
 | GENERIC | 0,1 | 0 | ...  |
-| HTTP$\_$CLIENT | 0,1 | 1 | Activates a basic HTTP client.  |
-| HTTP$\_$SERVER | 0,1 | 1 | Activates a basic HTTP server.  |
+| HTTP_CLIENT | 0,1 | 1 | Activates a basic HTTP client.  |
+| HTTP_SERVER | 0,1 | 1 | Activates a basic HTTP server.  |
 | ICMP4 | 0,1 | 1 | Enables the support for control messages over IPv4, (not including the ping functionalities).  |
 | IPC | 0,1 | 0 | ...  |
 | IPFILTER | 0,1 | 1 | If enabled, provides basic filtering.  |
@@ -36,8 +36,8 @@ Where `MAKEARG` is a set of zero or more of the following:
 | IPV6FRAG | 0,1 | 0 | Enables the support for fragmentation and reassembly of IPV6 packets.  |
 | MCAST | 0,1 | 1 | If enabled, the support for multicast sockets will be included in the resulting library.  |
 | MDNS | 0,1 | 1 | If enabled, registering and resolving DNS records on the network via Multicast DNS is possible.  |
-| MEMORY$\_$MANAGER | 0,1 | 0 | ...  |
-| MEMORY$\_$MANAGER$\_$PROFILING | 0,1 | 0 | ...  |
+| MEMORY_MANAGER | 0,1 | 0 | ...  |
+| MEMORY_MANAGER_PROFILING | 0,1 | 0 | ...  |
 | NAT | 0,1 | 1 | Activates the support for network address translation to IPv4.  |
 | OSLR | 0,1 | 0 | ...  |
 | PCAP | 0,1 | 0 | ...  |
@@ -50,7 +50,7 @@ Where `MAKEARG` is a set of zero or more of the following:
 | PTHREAD | 0,1 | 0 | ...  |
 | RTOS | 0,1 | 0 | ...  |
 | SLAACV4 | 0,1 | 1 | ...  |
-| SNTP$\_$CLIENT | 0,1 | 1 | Enables snychronising the local time to a given ntp server.  |
+| SNTP_CLIENT | 0,1 | 1 | Enables synchronising the local time to a given ntp server.  |
 | STRIP | 0,1 | 0 | ...  |
 | TAP | 0,1 | 0 | ...  |
 | TCP | 0,1 | 1 | Enables the support for Transmission Control Protocol by allowing the usage of stream sockets.  |
