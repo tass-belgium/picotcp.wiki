@@ -41,7 +41,7 @@ support header file or incorporated into the file itself.
 For instance, if the BSP for an architecture called "foobar" and provides the following functions:
 ```C
 void *custom_allocate_and_zero(int size);
-void *custom_free(void *mem);
+void custom_free(void *mem);
 int print_serial_debug(...);
 ```
 
