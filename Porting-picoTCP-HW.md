@@ -58,14 +58,17 @@ extern int print_serial_debug(...);
 #define dbg print_serial_debug
 #define pico_zalloc(x) custom_allocate_and_zero(x)
 #define pico_free(x) custom_free(x)
+
 static inline unsigned long PICO_TIME(void)
 {
     return pico_ms_tick / 1000;
 }
+
 static inline unsigned long PICO_TIME_MS(void)
 {
     return pico_ms_tick;
 }
+
 static inline void PICO_IDLE(void)
 {
     unsigned long tick_now = pico_tick;
