@@ -46,7 +46,7 @@ int print_serial_debug(...);
 ```
 
 and an interrupt handler is attached to a time source in order to increment the
-```pico_ms_tick```
+`pico_ms_tick`
 variable every millisecond, a possible architecture-specific file (arch/pico_foobar.h) should
 look like the following:
 
