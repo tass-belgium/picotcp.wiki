@@ -3,7 +3,7 @@ Each  module,  option  and  feature  included  in  the  code  base  must  be  ex
 defining a specific `PICO_SUPPORT`
 preprocessor variable.  If the default Makefile is used to
 compile PicoTCP, this can be done using command line options when running make. 
-The Makefile will generate a default header file containing the configuration defines (in a syntax like `#define CONFIG_$MAKEARG 1`) selected during the invocation of the make command. 
+The Makefile will generate a default header file containing the configuration defines (in a syntax like `#define PICO_SUPPORT_$MAKEARG 1`) selected during the invocation of the make command. 
 
 The command-line syntax
 required to compile the protocol in a library (the default Makefile target) is the following:
@@ -63,7 +63,7 @@ Where `MAKEARG` is a set of zero or more of the following:
 | WOLFSSL | 0,1 | 0 | ...  |
 
 
-If you are not using a Makefile, you need to provide a `pico_defines.h` file yourself which is automatically included by all the interfaces. A pico_defines.h file with all the defaults on looks like this:
+If you are not using a Makefile, you need to provide a `pico_defines.h` file yourself which is automatically included by all the interfaces. An automatically generated pico_defines.h file with all the defaults on looks like this:
 
 ```C
 /* PicoTCP - Definition file - DO NOT EDIT */
