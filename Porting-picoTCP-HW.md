@@ -75,3 +75,34 @@ static inline void PICO_IDLE(void)
     while(tick_now == pico_tick);
 }
 ```
+
+Once the architecture-specific file is created, it is possibl to add the architecture-specific support
+to  the
+pico
+config.h
+file,  the  same  way  it  is  done  for  the  existing  architectures,  using  an
+additional preprocessor elif block:
+
+```C
+#elif defined FOOBAR
+#include "arch/pico_foobar.h"
+```
+
+From this point on,  it is sufficient to define a preprocessor variable with the keyword chosen
+for the architecture, all in capitals (
+`FOOBAR`
+in this example case).  The final step is to create a
+block in the main PicoTCP makefile that also sets the compiler 
+ags needed to produce objects
+that are compatible with and/or optimized for the foobar architecture.  Additionally, this block
+also  contains  the  definition  of  the  keyword  preprocessor  macro  in  order  to  have  the  correct
+arch-specific header included:
+
+```Makefile
+ifeq ($(ARCH),foobar)
+CFLAGS+=-mcustom-foobar-code -DFOOBAR
+endif
+```
+
+To compile for the foobar architecture, it is now sufficient to run
+`make ARCH=foobar`
