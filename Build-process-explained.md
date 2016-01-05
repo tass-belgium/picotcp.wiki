@@ -20,7 +20,7 @@ This will result in a library, found in `$(PREFIX)/lib/`, called `$(LIBNAME)`
 - `PREFIX` is 'build' by default
 - `LIBNAME` is libpicotcp.a by default
 
-The generated library can be statically linked together with you picoTCP application, on your host machine (be that 32 or 64bit Linux, OSX or Windows).
+The generated library can be statically linked together with your picoTCP application, on your host machine (be that 32 or 64bit Linux, OSX or Windows).
 You application should use the include files generated and copied to the PREFIX directory.
 
 ## Configuring the build
