@@ -5,7 +5,7 @@ This section will explain how this works,
 how modules are enabled or disabled, how a specific compiler or architecture is chosen.
 
 ## Native build (e.g. under Linux)
-```
+```Shell
 make
 ``` 
 This is the default build process. A static picoTCP library will be built, using the default configuration. It makes use of configurable variables, which will be explained later.
@@ -28,7 +28,7 @@ The most useful build options are set using Makefile variables,
 which can also be edited using environment variables.
 
 E.g. if you want to change the `PREFIX`, previously mentioned, you can invoke make like this:
-```
+```Shell
 PREFIX=myprefix make
 ```
  
@@ -38,7 +38,7 @@ Other build options are explained below.
 CROSS_COMPILE is a variable that will be prepended to all the GNU compiler tools (gcc, as, ld, ranlib ...)
 
 Running make like this:
-```
+```Shell
 CROSS_COMPILE=arm-none-eabi make
 ``` 
 Will therefor call:
@@ -47,7 +47,7 @@ Will therefor call:
 - etc ...
 
 ## Selecting an architecture
-```
+```Shell
 CROSS_COMPILE=arm-none-eabi ARCH=cortexm3 make
 ``` 
 To select a different architecture, the ARCH variable has to be set.
@@ -61,7 +61,7 @@ Porting to a new architecture or target is easy, and is explained in [Porting pi
 Modules can be configured by setting variables to 0 or 1.
 
 E.g.:
-```
+```Shell
 IPV4=1 IPV6=1 TCP=1 UDP=1 IPFILTER=0 DHCP_SERVER=0 make
 ``` 
 Be aware that there might be dependencies between modules; e.g. you cannot use IPV4FRAG without enabling IPV4.
@@ -71,10 +71,8 @@ For a complete list of modules, please see [Configuring and compiling] (Configur
 If you just want to swap GCC for another compiler, accepting the same format of arguments, you can do that by replacing the CC variable defined in the Makefile, by your own compiler.
 
 E.g. to replace GCC with Clang:
-```
-...
+```Makefile
 CC:=$(CROSS_COMPILE)clang
-...
 ```
 
 However, if your compiler is not compatible with GCC syntax, you can do two things:
