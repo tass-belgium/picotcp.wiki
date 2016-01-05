@@ -1,10 +1,9 @@
-PicoTCP can run on several different hardware architectures and can be integrated with virtu-
-ally any operating system or within a standalone application.  It is possible to run PicoTCP on
+PicoTCP can run on several different hardware architectures and can be integrated with virtually
+any operating system or within a standalone application.  It is possible to run PicoTCP on
 big-endian as well as little-endian CPU configurations.  PicoTCP uses gcc-specific tags that may
 not be compatible with other compilers.  The amount of resources needed may vary depending
 on the modules that are compiled-in.  However, adapting to a specific hardware platform or for
 a particular use may require some integration effort.
-
 
 ### Warning:
 <b>ensure that the license of your Board Support Package (BSP) is compatible with the license of PicoTCP you are using before distributing any derivative works.<b>
@@ -21,10 +20,9 @@ For the memory allocation interface, two symbols have to be defined by the syste
  * ``` void pico_free(void *ptr) ``` - memory deallocator
 
 For the time keeping, the following objects must be defined by the system:
- * `static inline unsigned long PICO_TIME(void)` - Returns current time expressed in seconds
-
-`static inline unsigned long PICO_TIME_MS(void)` - Returns current time expressed in milliseconds
-`static inline void PICO_IDLE(void)` - Sleep between two consecutive iterations inside the main protocol loop (e.g.  to yield the CPU to some other functionality on the system, waiting for IRQs, etc.)
+ * `static inline unsigned long PICO_TIME(void)`  - Returns current time expressed in seconds
+ * `static inline unsigned long PICO_TIME_MS(void)` - Returns current time expressed in milliseconds
+ * `static inline void PICO_IDLE(void)` - Sleep between two consecutive iterations inside the main protocol loop (e.g.  to yield the CPU to some other functionality on the system, waiting for IRQs, etc.)
 
 Finally, whenever debug information is needed, the system will have to provide a
 `dbg()` function that accepts the same variadic arguments model as a standard `printf()`. This way the debugging output of the stack can be redirected elsewhere (e.g. UART or file).
