@@ -13,7 +13,7 @@ This is the default build process. A static picoTCP library will be built, using
 What will happen is this:
  1. Compile selected picoTCP modules (`mod` target in Makefile)
  2. Compile picoTCP core (`core` target in Makefile)
- 3. Group all objects into a static library (`lib` target in Makefile)
+ 3. Archive all objects into a static library (`lib` target in Makefile)
 
 The build process will make use of the GNU compiler tools (gcc, ranlib ...).
 This will result in a library, found in `$(PREFIX)/lib/`, called `$(LIBNAME)`
