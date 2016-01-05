@@ -9,6 +9,7 @@ a particular use may require some integration effort.
 ### Warning:
 <b>ensure that the license of your Board Support Package (BSP) is compatible with the license of PicoTCP you are using before distributing any derivative works.<b>
 
+## Port interface
 PicoTCP  relies  on  a  simple  set  of  system-specific  calls  that  must  be  implemented  externally
 from the target.  Briefly, the interface needed for the stack to run is composed by:
 
