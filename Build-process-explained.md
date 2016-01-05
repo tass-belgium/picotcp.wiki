@@ -1,4 +1,4 @@
-### Still under development
+### Section still under development
 
 The official build process for picoTCP is a Makefile.
 This section will explain how this works,
