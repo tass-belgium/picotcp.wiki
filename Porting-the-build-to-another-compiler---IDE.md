@@ -5,13 +5,20 @@ E.g. clang works just fine.
 However, if this is not an option, you can easily create your own picoTCP build.
 But you need to pay attention a few important details. See the next paragraph.
 
+Bear in mind that some compilers have GNU compatibility modes:
+* ARM DS-5
+* ARMCC
+* Keil MDK-ARM
+
+All have the `--gnu` option [ARM Information Center](http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.dui0491g/BABJBGJH.html)
+
 ## Create your custom build process
 If you can't, or don't want to use picoTCP's original Makefile, you can easily integrate it into you current build system or IDE. There are a few details to pay attention to:
 * Generating pico_defines.h
 * Files to include
 * Compiler options
 
-### pico_defines.h
+### Generating pico_defines.h
 This file is normally auto-generated, and contains all the options that picoTCP was configured with. It is important when compiling picoTCP objects/modules, but also when using the library in your applications. E.g. the size of structs can change, depending on which modules are enabled.
 If you are not using our Makefile, you should generate a `pico_defines.h` file manually.
 
@@ -67,13 +74,17 @@ endif
 ### Compiler options
 When using a compiler that does not understand the GCC syntax, you will need to adapt the options used for our build, to you compiler.
 
-These are the CFLAGS we use by default:
+These are the `CFLAGS` we use by default:
 ```Makefile
 CFLAGS:= -I$(PREFIX)/include -Iinclude -Imodules 
 CFLAGS+= -Wall -Wdeclaration-after-statement -W -Wextra -Wshadow -Wcast-qual 
 CFLAGS+= -Wwrite-strings -Wunused-variable -Wundef -Wunused-function
 CFLAGS+= -Wconversion Wcast-align -Wmissing-prototypes -Wno-missing-field-initializers
 ```
+The first are the include paths used for building the picoTCP library; these should be easy to include in your own compiler/IDE.
+The other flags are mostly to have strict warnings when things are going wrong. We strongly advice to translate these to the equivalent for your compiler.
+
+**Platform specific flags**
 
 And then of course there are platform specific `CFLAGS`, depending on the selected `ARCH`.
 For example, the PIC24 needs these options:
