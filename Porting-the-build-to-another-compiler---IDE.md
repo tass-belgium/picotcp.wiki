@@ -38,7 +38,7 @@ A minimal version could look like this:
 ### Files to include (mandatory)
 A bunch of files are mandatory for the picoTCP core. These are located in `stack/*`.
 
-From our Makefile, you can file these are the files:
+From our Makefile, you can find these are the files:
 ```Makefile
 CORE_OBJ= stack/pico_stack.o \
           stack/pico_frame.o \
