@@ -10,7 +10,7 @@ Bear in mind that some compilers have GNU compatibility modes:
 * ARMCC
 * Keil MDK-ARM
 
-All have the `--gnu` option [ARM Information Center](http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.dui0491g/BABJBGJH.html)
+All have the `--gnu` option (more info: [ARM Information Center](http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.dui0491g/BABJBGJH.html))
 
 ## Create your custom build process
 If you can't, or don't want to use picoTCP's original Makefile, you can easily integrate it into you current build system or IDE. There are a few details to pay attention to:
