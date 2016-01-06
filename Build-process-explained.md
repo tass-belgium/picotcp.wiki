@@ -39,7 +39,7 @@ CROSS_COMPILE is a variable that will be prepended to all the GNU compiler tools
 
 Running make like this:
 ```Shell
-CROSS_COMPILE=arm-none-eabi make
+CROSS_COMPILE=arm-none-eabi- make
 ``` 
 Will therefor call:
 - arm-none-eabi-gcc
