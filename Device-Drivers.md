@@ -63,6 +63,16 @@ Note that setting and clearing this flag may cause concurrent access issues betw
 ### Data Link or Network Layer
 The **eth** field is very important for two reasons: in the first place, it provides a datalink address associated to the device. But it can also assume a NULL value to indicate that the specific device associated to the driver is exchanging pure IP packets (Network layer) instead of full frames, and if so the stack will react accordingly. This is useful in point-to-point datalink drivers, where the two endpoints don’t need any layer 2 addressing. Two examples of this kind of devices can be found in the tun driver and the PPPoS (ppp over serial line) implementation.
 
+### Adding new datalink protocols
+
+In the future, it will be possible to add new datalink protocols (such as IEEE 802.11 or IEEE 802.15.4) as different kind of addressing strategies. In order to maintain compatibility with the existing interface, a new field will be added to `struct pico_device`:
+
+`enum pico_ll_mode`
+
+The value 0 will always be used for 802.3 (Ethernet) so that the compatibility with old drivers is guaranteed (i.e., if a driver does not initialize the enum field, it's assumed to be using Ethernet addressing when the `.eth` field is not NULL). In all other cases, the value of the `.eth` field assume a domain-specific meaning (e.g. a struct containing short and extended 6LoWPAN addresses in a 802.15.4 driver). 
+For more details about this implementation, refer to the 6LoWPAN branch.
+
+
 ### Link state
 By implementing the **link_state** function, the driver can provide information regarding the state of the physical channel before any use of the device, or during the device activity. This function is not mandatory to implement in a driver (the stack will assume that the device is permanently connected if the function is not defined), but it might help if the physical device can sense the activity of the link and react accordingly. Furthermore, a global function **pico_dev_link_state**  is exported by the stack to the public API, making it possible for the application developer to know about the physical state of the device.
 
@@ -106,3 +116,5 @@ the valid naming convention for the send/poll/create/destroy interfaces are cont
 the source file **modules/pico_dev_null.c** and its header **modules/pico_dev_null.h**.
 
 In order to create a new device instance, the application needs to call the **pico_X_create** function exported by the device driver, which will then perform the specific initialization needed before calling the generic **pico_device_init** from the stack API. From the moment the device is created, it becomes part of the stack itself.
+
+
