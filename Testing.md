@@ -25,4 +25,4 @@ Now, if you want to run the autotest, type
 ```
 $ sudo ./test/autotest.sh
 ```
-Alternatively, if you want to run the application manually, check the [Example application](Example-application-picoapp) page.
+Alternatively, if you want to run the application manually, check the [Example application](preprogrammed-examples) page.
