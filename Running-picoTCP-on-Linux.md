@@ -35,4 +35,4 @@ To run an example application, ensure that you run
 make test
 ```
 
-to create the application excutables. Once done, refer to the [Example application](preprogrammed-examples) page.
+to create the application excutables. Once done, refer to the [Example application](Examples) page.
