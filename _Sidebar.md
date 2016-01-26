@@ -15,7 +15,7 @@
     * [[Example application|Running-picoTCP-on-Linux#example-application]]
 * [Running picoTCP on Windows](running-picoTCP-on-windows)
 * [Examples](preprogrammed-examples)
-    * [[Ping example analysis|preprogrammed-examples#ping-example-analysis]]
+
 
 **Porting**
 * [Build process explained] (Build-process-explained)
