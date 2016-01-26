@@ -39,3 +39,7 @@ $ make
 ```   
 You should now have the picoTCP library **(libpicotcp.a)** statically compiled for your own machine’s architecture under **picotcp/build/lib**.      
  
+## What's next?
+
+ * Learn how to build and run an [Example application](Examples)
+ * Learn more about our [Test environment](Testing)
