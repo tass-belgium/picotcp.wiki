@@ -29,10 +29,10 @@ https://www.kernel.org/doc/Documentation/networking/tuntap.txt
 http://sourceforge.net/p/vde/wiki/Home/
 
 # Example application 
-To run an example application, ensure that you run
+To run an example application, ensure that you first run
 
 ```
 make test
 ```
 
-to create the application excutables. Once done, refer to the [Example application](Examples) page.
+to build the application excutables. Once done, refer to the [Example application](Examples) page.
