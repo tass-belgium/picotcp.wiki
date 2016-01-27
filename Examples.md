@@ -3,27 +3,27 @@ picoTCP comes with a handful of examples that run with the help of the picoapp e
 The different steps are currently under construction
 
 1. Build picoapp.elf (and the IPv6 equivalent picoapp6.elf), which you'll then find in ./build/test/. These 2 are compiled versions of code you can find in ./test/examples/
-   ```
-   $make test
-   ```
-1. From here on, you can use picoapp.elf in many different ways. The first step is to run it without any specific functionality. This will allow you to ping the picoTCP instance. For this we'll use a [TAP device](https://en.wikipedia.org/wiki/TUN/TAP).
-   ```
-   term1$sudo sudo ./build/test/picoapp.elf --tap myTAP:192.168.13.37:255.255.255.0 --app noop
-   term2$sudo sudo ifconfig myTAP 192.168.13.38/24
-   term2$sudo ping 192.168.13.37
-   ```
+```
+term1$ make test
+```
+2. From here on, you can use picoapp.elf in many different ways. The first step is to run it without any specific functionality. This will allow you to ping the picoTCP instance. For this we'll use a [TAP device](https://en.wikipedia.org/wiki/TUN/TAP).
+```
+term1$ sudo ./build/test/picoapp.elf --tap myTAP:192.168.13.37:255.255.255.0 --app noop
+term2$ sudo ifconfig myTAP 192.168.13.38/24`
+term2$ ping 192.168.13.37`
+```
 In this case, the picoTCP instance has the .37 ip, while the host has .38. You can easily use wireshark to look at the myTAP interface.
-1. You can use VDE (Virtual Distributed Ethernet) as well, try the udp echo example with    
-   ```
-   $./picoapp.elf --vde pic0:/tmp/pic0.ctl:10.40.0.3:255.255.255.0 -a udpecho:10.40.0.3:6667:6667:1400
-   ```
+3. You can use VDE (Virtual Distributed Ethernet) as well, try the udp echo example with    
+```
+$ sudo ./build/test/picoapp.elf --vde pic0:/tmp/pic0.ctl:10.40.0.3:255.255.255.0 -a udpecho:10.40.0.3:6667:6667:1400
+```
 
 When looking at the source code of the examples bear in mind they support on **picoapp.c** for basic functionality. To see how the stack is initialized and how the loop is maintained take a closer look at **picoapp.c** as well!
 
 # Ping example analysis
 Run the ping example with
 ```
-$sudo build/test/picoapp.elf --tun myTUN:192.168.13.37:255.255.255.0 --app ping:192.168.13.37
+$ sudo ./build/test/picoapp.elf --tun myTUN:192.168.13.37:255.255.255.0 --app ping:192.168.13.37
 ```
 Let’s take a look at what’s happening behind the scenes in a (simplified version) of **ping.c**
 
