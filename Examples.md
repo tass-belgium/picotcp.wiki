@@ -126,4 +126,4 @@ void ping_abort_timer(pico_time now, void *_id)
 When a timeout happens, we want to stop pinging. An abort can be done with `pico_icmp4_ping_abort(*id);` This will tell the library to stop pinging the address we’ve supplied.
 
 # Where to go from here?
-You can now run picoTCP instances on your linux machine, and learned some more about applications. Use the other examples, [the documentation](http://docs.picotcp.com/user_doc.pdf) and most importantly, this wiki.
+You can now run picoTCP instances on your linux machine, and learned some more about applications. Use the other examples, [the API documentation](http://docs.picotcp.com/user_doc.pdf) and most importantly, this wiki.
