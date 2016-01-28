@@ -1,5 +1,5 @@
 ### Intro
-We will be showing how to write a very simple Ethernet device driver.
+We will be showing how to write a very simple Ethernet device driver. To keep things simple, we suppose you have access to a bunch of "board support package" or "hardware abstraction layer" that will do the actual interactions with the hardware. This way you can focus on the driver logic needed for picoTCP.
 
 Before you start, please read the page on the architecture of device drivers first:
 
