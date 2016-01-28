@@ -60,6 +60,19 @@ This means that the smallest set of operations required to implement a device dr
 An asynchronous driver, on the other hand, might not implement the **poll** function (set to NULL), and instead set the **__serving_interrupt** flag from the interrupt handler every time a new frame is available for possible reception. This will ensure that the **dsr** function is called at least once to process the incoming frame when the interrupt returns. The purpose of the **dsr** is then the same as the **poll**, except that the former will only be invoked when an external, asynchronous event such as an interrupt handler has set the **__serving_interrupt** flag before.
 Note that setting and clearing this flag may cause concurrent access issues between task context and interrupt context, so be careful to implement this properly. (Use locking, or producer/consumer)
 
+### Note on memory allocation
+![](https://github.com/tass-belgium/picotcp/blob/master/docs/wiki_images/driver_stack_memory.png)
+
+The image above tries to illustrate how frames should be copied from and to the stack from the device drivers.
+
+When receiving a packet from the hardware, and passing it to the stack using ```pico_stack_recv()```, the frame will be copied into the stack. After calling ```pico_stack_recv()```, the driver can free the buffer it used to receive the packet, if it was dynamically allocated of course.
+
+To pass a reference to the stack, instead of copying the packet, you should use ```pico_stack_recv_zerocopy()``` instead. picoTCP will free the packet when it does not need it anymore, using ```PICO_FREE()```. This means your driver **must** allocate this packet using ```PICO_ZALLOC()```!
+
+If you want to use zero-copy, but your buffer is not allocated using ```PICO_ZALLOC``` (e.g. because of special alignment needs for DMA buffers), you can use ```pico_stack_recv_zerocopy_ext_buffer_notify()```, which will notify you using a callback, when picoTCP does not need the buffer any longer, so that you can free it accordingly.
+
+For the transmitting part, picoTCP will always free the frame immediately after calling the ``device->send()``` function. This means your driver needs to take a copy of the frame for as long as the hardware needs the data to be transmitted correctly. For now, no zerocopy strategy is available for transmission. 
+
 ### Data Link or Network Layer
 The **eth** field is very important for two reasons: in the first place, it provides a datalink address associated to the device. But it can also assume a NULL value to indicate that the specific device associated to the driver is exchanging pure IP packets (Network layer) instead of full frames, and if so the stack will react accordingly. This is useful in point-to-point datalink drivers, where the two endpoints don’t need any layer 2 addressing. Two examples of this kind of devices can be found in the tun driver and the PPPoS (ppp over serial line) implementation.
 
