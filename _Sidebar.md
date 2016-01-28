@@ -5,6 +5,7 @@
     * [[Prerequisite packages|Setting-up-the-environment#prerequisite-packages]]
     * [[Get picoTCP|Setting-up-the-environment#get-picotcp]]
     * [[Building picoTCP|Setting-up-the-environment#building-picotcp]]
+    * [[Examples|Examples]]
 * [Testing](Testing)
     * [[Unit tests|Testing#unit-tests]]
     * [[Smoke tests|Testing#smoke-tests]]
@@ -14,7 +15,6 @@
     * [[Virtual devices|Running-picoTCP-on-Linux#virtual-devices]]
     * [[Example application|Running-picoTCP-on-Linux#example-application]]
 * [Running picoTCP on Windows](running-picoTCP-on-windows)
-* [Examples](Examples)
 
 
 **Porting**
