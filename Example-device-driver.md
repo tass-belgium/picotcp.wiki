@@ -104,23 +104,62 @@ struct pico_device *pico_eth_create(const char *name, const uint8_t *mac)
 ```
 
 ## Sending and receiving
-Two more functions are required:
+The previous function initialized the driver, and you are almost ready to go.
+Two more functions must be implemented:
 * Sending packets
 * Receiving packets
 
 ### Sending packets
-The stack will call the eth_dev->send function pointer, to put packets on the network.
+For sending, there is only one possibility: The stack calls your ```eth_dev->send``` function, whenever a packet must be put on the network. You should take a copy of this packet, because the stack frees it immediately after the ```send()``` function returns.
+
 ```C
-pico_eth_send()
+
+static int pico_eth_send(struct pico_device *dev, void *buf, int len)
 {
+    int retval = BSP_ethernet_send_packet(ETH_BASE, buf, len);
+    /* send function must return amount of bytes put on the network - no negative values! */
+    if(retval < 0)
+        return 0;
+    return retval;
 }
 ```
 
 ### Receiving packets
-The stack will poll for new packets using eth_dev->poll.
+For receiving, there are two possibilities: Polling and asynchronous using an interrupt. (See [Device Drivers] (Device-Drivers) architecture page).
+Polling is the simplest case, which we demonstrate here.
+
+Then, there are more possibilities: 
+
+1. Copy the frame from the device driver's buffers into a newly allocated frame in picoTCP
+2. Do not copy the frame, but rather pass a reference to it; free it later, when the stack does not need it anymore. Technique called "**zerocopy**".
+
+We demonstrate option #1 here.
+
+The stack will poll every tick for new packets using eth_dev->poll.
 ```C
-pico_eth_poll()
+static int pico_eth_poll(struct pico_device *dev, int loop_score)
 {
+    uint8_t *buf = NULL;
+    uint32_t len = 0;
+
+    while (loop_score > 0);
+        if (!BSP_ethernet_packet_available(ETH_BASE)) {
+            break;
+        }
+        len = BSP_ethernet_packet_get(ETH_BASE, &buf);
+        if (len == 0) {
+            break;
+        }
+        pico_stack_recv(dev, buf, len); /* this will copy the frame into the stack */
+        loop_score--;
+    }
+
+    /* return (original_loop_score - amount_of_packets_received) */
+    return loop_score;
 }
 ```
 
+# That's it
+This is all you need to implement a basic device driver.
+
+For more possibilities and more information about the specifics, see the [Device Drivers] (Device-Drivers) architecture page.
