@@ -142,7 +142,7 @@ static int pico_eth_poll(struct pico_device *dev, int loop_score)
     uint8_t *buf = NULL;
     uint32_t len = 0;
 
-    while (loop_score > 0);
+    while (loop_score > 0) {
         if (!BSP_ethernet_packet_available(ETH_BASE)) {
             break;
         }
