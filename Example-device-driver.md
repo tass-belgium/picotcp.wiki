@@ -102,3 +102,25 @@ struct pico_device *pico_eth_create(const char *name, const uint8_t *mac)
     return (struct pico_device *)dev_eth;
 }
 ```
+
+## Sending and receiving
+Two more functions are required:
+* Sending packets
+* Receiving packets
+
+### Sending packets
+The stack will call the eth_dev->send function pointer, to put packets on the network.
+```C
+pico_eth_send()
+{
+}
+```
+
+### Receiving packets
+The stack will poll for new packets using eth_dev->poll.
+```C
+pico_eth_poll()
+{
+}
+```
+
