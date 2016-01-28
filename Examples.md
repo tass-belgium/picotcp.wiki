@@ -12,23 +12,55 @@ The different steps are currently under construction
     ```
     term1$ sudo ./build/test/picoapp.elf --tap myTAP:192.168.13.37:255.255.255.0 --app noop
     term2$ sudo ifconfig myTAP 192.168.13.38/24
-    term2$ ping 192.168.13.37`
+    term2$ ping 192.168.13.37
     ```
 In this case, the picoTCP instance has the .37 ip, while the host has .38. You can easily use wireshark to look at the myTAP interface.
-3. You can use VDE (Virtual Distributed Ethernet) as well, try the udp echo example with    
+3. Next, we'll use picoapp as a udp echo server
 
     ```
-    $ sudo ./build/test/picoapp.elf --vde pic0:/tmp/pic0.ctl:10.40.0.3:255.255.255.0 -a udpecho:10.40.0.3:6667:6667:1400
+    term1$ sudo ./build/test/picoapp.elf --tap myTAP:192.168.13.37:255.255.255.0 --app udpecho:192.168.13.37:6667:6667:1400
+    term2$ sudo ifconfig myTAP 192.168.13.38/24
+    term2$ nc -vu 192.168.13.37 6667
+    send "end" through netcat
     ```
+The first instruction starts pico as a udp echo server, receiving and transmitting on port 6667 and it allocates a 1400 byte buffer for bytes to be transferred. You can then netcat to your instance and start chatting with yourself.
+4. The same we can do for tcp echo, which has a slightly different syntax, as it listens to all addresses
+
+    ```
+    term1$ sudo ./build/test/picoapp.elf --tap myTAP:192.168.13.37:255.255.255.0 --app tcpecho:6667
+    term2$ sudo ifconfig myTAP 192.168.13.38/24
+    term2$ nc 192.168.13.37 6667
+    ```
+The first instruction starts pico as a tcp echo server, receiving and transmitting on port 6667. You can then netcat to your instance (.37) and start chatting with yourself.
+5. Next, we can also use the udp example with a tun device (a layer 3 network device)
+
+    ```
+    term1$ sudo ./build/test/picoapp.elf --tun myTUN:192.168.13.37:255.255.255.0 --app udpecho:192.168.13.37:6667:6667:1400
+    term2$ sudo ifconfig myTUN 192.168.13.38/24
+    term2$ nc -vu 192.168.13.37 6667
+    send "end" through netcat
+    ```
+6. You can use VDE (Virtual Distributed Ethernet) as well, try the udp echo example with    
+
+    ```
+    term1$ sudo ./test/vde_sock_start.sh
+    term1$ sudo ./build/test/picoapp.elf --vde pic0:/tmp/pic0.ctl:10.40.0.3:255.255.255.0 -a udpecho:10.40.0.3:6667:6667:1400
+    term2$ sudo ifconfig pic0 10.40.0.4/24
+    term2$ nc -vu 10.40.0.3 6667
+
+    ```
+To work with VDE devices on linux, you'll need a switch first (created in the shell script)
+
 
 When looking at the source code of the examples bear in mind they support on **picoapp.c** for basic functionality. To see how the stack is initialized and how the loop is maintained take a closer look at **picoapp.c** as well!
 
 # Ping example analysis
-Run the ping example with
+This ping example is entirely stand-alone, where the picoTCP instance pings itself.
+Run the example with
 ```
 $ sudo ./build/test/picoapp.elf --tun myTUN:192.168.13.37:255.255.255.0 --app ping:192.168.13.37
 ```
-Let’s take a look at what’s happening behind the scenes in a (simplified version) of **ping.c**
+Let’s take a look at what’s happening behind the scenes in a (simplified version) of **ping.c** (find this file in test/examples/
 
 ### Step 1: 
 Since ping uses the ICMPv4 protocol, we need to add the proper header file. While we’re at it, we define the amount of times we’d like to ping a given IPv4 address.
@@ -92,3 +124,6 @@ void ping_abort_timer(pico_time now, void *_id)
 }
 ```
 When a timeout happens, we want to stop pinging. An abort can be done with `pico_icmp4_ping_abort(*id);` This will tell the library to stop pinging the address we’ve supplied.
+
+# Where to go from here?
+You can now run picoTCP instances on your linux machine, and learned some more about applications. Use the other examples, [the documentation](http://docs.picotcp.com/user_doc.pdf) and most importantly, this wiki.
