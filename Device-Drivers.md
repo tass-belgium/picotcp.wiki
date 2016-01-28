@@ -1,3 +1,6 @@
+### Example device driver
+After reading this sections, find a description of an example device driver here: [Example device driver] (Example-device-driver)
+
 ### Device structure
 Every device driver must define its own interface to communicate with the stack. This interface
 is accessed via the **pico_device** structure.
