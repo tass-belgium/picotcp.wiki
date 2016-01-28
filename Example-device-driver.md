@@ -92,14 +92,14 @@ struct pico_device *pico_eth_create(const char *name, const uint8_t *mac)
     eth_dev->poll = driver_eth_poll;
 
     /* Register the device in picoTCP */
-    if( 0 != pico_device_init((struct pico_device *)dev_eth, name, mac)) {
+    if( 0 != pico_device_init((struct pico_device *)eth_dev, name, mac)) {
         dbg("Device init failed.\n");
-        PICO_FREE(stellaris);
+        PICO_FREE(eth_dev);
         return NULL;
     }
 
     /* Return a pointer to the device struct */ 
-    return (struct pico_device *)dev_eth;
+    return (struct pico_device *)eth_dev;
 }
 ```
 
