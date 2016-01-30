@@ -16,3 +16,66 @@ Do you have 15 minutes to spare, then this is your place to start with picoTCP. 
 * Latest stable release: https://github.com/tass-belgium/picotcp/releases    
 * Twitter: https://twitter.com/picoTCP   
 * Facebook: https://www.facebook.com/picoTCP  
+
+# picoTCP works with ...
+## Platforms
+* ARM Cortex-M series
+    * ST Micro STM
+    * NXP LPC
+    * TI Stellaris
+    * Freescale K64F
+* ARM ARM9-series
+    * ST Micro STR9
+* Texas Instruments
+    * MSP430
+* Microchip
+    * PIC24
+* Atmel
+    * AVR 8bit
+* Linux
+    * User space (TUN/TAP)
+    * Kernel space
+* Windows
+    * User space (TAP)
+
+## Network drivers
+* BCM43362 (IEEE 802.11)
+* MRF24WG (IEEE 802.11)
+* LPC Ethernet ENET/EMAC (IEEE 802.3)
+* Stellaris Ethernet (IEEE 802.3)
+* STM32 Ethernet (IEEE 802.3)
+* Wiznet W5100 (IEEE 802.3)
+* USB CDC-ECM (CDC1.2)
+* PPP
+* Virtual drivers
+    * TUN/TAP
+    * VDE
+    * Libpcap
+
+## (RT)OSes
+* No OS / Bare metal
+* FreeRTOS
+* mbed-RTOS
+* Frosted
+* linux / POSIX
+* MS DOS
+* MS Windows
+
+## Libraries
+* wolfSSL
+* mbedTLS
+* Mongoose RESTful library
+* MicroPython
+* HTTP library
+* ZeroMQ (WIP)
+* MQTT
+
+## Compilers
+* GCC
+* Clang
+* TCC
+* ARM-RCVT
+* IAR
+* XC-16
+* MSP-GCC
+* AVR-GCC
