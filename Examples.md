@@ -127,3 +127,5 @@ When a timeout happens, we want to stop pinging. An abort can be done with `pico
 
 # Where to go from here?
 You can now run picoTCP instances on your linux machine, and learned some more about applications. Use the other examples, [the API documentation](http://docs.picotcp.com/user_doc.pdf) and most importantly, this wiki.
+
+We also encourage you to learn more about our [Test environment](Testing) which will show even more applications
