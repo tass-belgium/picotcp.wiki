@@ -10,7 +10,7 @@
     * [[Unit tests|Testing#unit-tests]]
     * [[Smoke tests|Testing#smoke-tests]]
 * [Configuring and compiling](Configuring-and-compiling)
-* [Running picoTCP on Linux](Running-picoTCP-on-Linux)
+* [Running picoTCP on Linux - Deprecated (see setting up)](Running-picoTCP-on-Linux)
     * [[Prerequisite packages|Running-picoTCP-on-Linux#prerequisite-packages]]
     * [[Virtual devices|Running-picoTCP-on-Linux#virtual-devices]]
     * [[Example application|Running-picoTCP-on-Linux#example-application]]
