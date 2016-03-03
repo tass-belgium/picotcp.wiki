@@ -1,3 +1,6 @@
+[DEPRECATED PAGE]
+
+
 # Prerequisite packages
 
 Please make sure you have the latest version of the following packages installed on your OS:
