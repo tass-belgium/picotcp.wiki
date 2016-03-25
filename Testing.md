@@ -6,8 +6,7 @@ Ensure that you have read the instructions on [How to set up the environment](Se
 # Unit tests
 To compile and run the unit tests:
 ```
-$ make clean; make units ARCH=faulty
-$ ./test/units.sh
+$ make clean; make units ARCH=faulty && ./test/units.sh
 ```
 
 Looking for a guide on how to write new unit tests? See the wiki section [Writing-unit-tests](Writing-unit-tests).
