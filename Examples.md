@@ -1,4 +1,138 @@
-picoTCP comes with a handful of examples that run with the help of the picoapp executable and which are used for smoke testing (hence they can be found in the test dir). In this section we explore these applications and explain how they work. Since they require picoapp, the code of these examples can not be run standalone and so are solely to give you some insight in featureset of picoTCP.
+
+# a simple example
+
+This section will guide you through making a fairly simple first picoTCP application. It's designed to run on a Linux machine, using tap-devices. We assume you've already set up the environment, and successfully built picoTCP. However, previously, you may have built picotcp by simply running `make`. For this example, we'll need the tap drivers, so you should go into the picoTCP directory again, and run `make clean; make TAP=1`.
+
+### the code
+
+Create a sibling directory next to picoTCP, and create a file `main.c` with the content as below. This code sets up picoTCP with a tap device, starts a series of pings, and prints the info on those pings.
+
+
+```C
+#include <pico_ipv4.h>
+#include <pico_icmp4.h>
+#include <pico_dev_tap.h>
+
+#define NUM_PING 10
+
+static int finished = 0;
+
+/* gets called when the ping receives a reply, or encounters a problem */
+void cb_ping(struct pico_icmp4_stats *s)
+{
+    char host[30];
+    pico_ipv4_to_string(host, s->dst.addr);
+    if (s->err == 0) {
+        /* if all is well, print some pretty info */
+        printf("%lu bytes from %s: icmp_req=%lu ttl=%lu time=%lu ms\n", s->size,
+                host, s->seq, s->ttl, (long unsigned int)s->time);
+        if (s->seq >= NUM_PING)
+            finished = 1;
+    } else {
+        /* if something went wrong, print it and signal we want to stop */
+        printf("PING %lu to %s: Error %d\n", s->seq, host, s->err);
+        finished = 1;
+    }
+}
+
+
+int main(char *arg){
+    static int id;
+    struct pico_ip4 ipaddr, netmask;
+    struct pico_device* dev;
+    time_t start_time;
+
+    /* initialise the stack. Super important if you don't want ugly stuff like
+     * segfaults and such!*/
+    pico_stack_init();
+
+    // create the tap device
+    dev = pico_tap_create("tap0");
+    if (!dev)
+        return -1;
+    
+    //assign the IP address to the tap interface
+    pico_string_to_ipv4("192.168.5.4", &ipaddr.addr);
+    pico_string_to_ipv4("255.255.255.0", &netmask.addr);
+    pico_ipv4_link_add(dev, ipaddr, netmask);
+
+    printf("starting ping\n");
+    id = pico_icmp4_ping("192.168.5.5", NUM_PING, 1000, 10000, 64, cb_ping);
+
+    if (id == -1)
+        return -1;
+
+    /* keep running stack ticks to have picoTCP do its network magic. Note that
+     * you can do other stuff here as well, or sleep a little. This will impact
+     * your network performance, but everything should keep working (provided
+     * you don't go overboard with the delays). */
+    while (finished != 1)
+        pico_stack_tick();
+
+    printf("finished !\n");
+}
+```
+
+
+### building and running
+
+We can compile and link this by running
+```
+gcc -c -o main.o -I../picotcp/build/include main.c
+gcc -o main.elf main.o ../picotcp/build/lib/libpicotcp.a
+```
+
+Create a persistent tap device - a virtual network port. You don't need to repeat this each time, the device will exist until you reboot, or go `sudo tunctl -d tap0`
+```
+sudo tunctl -u <username>
+sudo ifconfig tap0 192.168.5.5
+```
+
+Now, you should be able to run `./main.elf`, and see output like 
+```
+Protocol ethernet registered (layer: 2).
+Protocol ipv4 registered (layer: 3).
+Protocol ipv6 registered (layer: 3).
+Protocol icmp4 registered (layer: 4).
+Protocol icmp6 registered (layer: 4).
+Protocol igmp registered (layer: 4).
+Protocol udp registered (layer: 4).
+Protocol tcp registered (layer: 4).
+Device tap0 created.
+Assigned ipv4 192.168.5.4 to device tap0
+starting ping
+64 bytes from 192.168.5.5: icmp_req=1 ttl=64 time=5 ms
+64 bytes from 192.168.5.5: icmp_req=2 ttl=64 time=0 ms
+64 bytes from 192.168.5.5: icmp_req=3 ttl=64 time=0 ms
+64 bytes from 192.168.5.5: icmp_req=4 ttl=64 time=0 ms
+64 bytes from 192.168.5.5: icmp_req=5 ttl=64 time=0 ms
+64 bytes from 192.168.5.5: icmp_req=6 ttl=64 time=0 ms
+64 bytes from 192.168.5.5: icmp_req=7 ttl=64 time=0 ms
+64 bytes from 192.168.5.5: icmp_req=8 ttl=64 time=0 ms
+64 bytes from 192.168.5.5: icmp_req=9 ttl=64 time=0 ms
+64 bytes from 192.168.5.5: icmp_req=10 ttl=64 time=0 ms
+finished !
+```
+
+While the application is running, you can also run
+```
+ping 192.168.5.4
+```
+to send pings in the other direction.
+
+### investigating what happened
+
+Run wireshark, and sniff the tap0 interface. Then run the `./main.elf` again, and see what happens. You should see an ARP request from picoTCP to Linux, and a reply. After that you should see the ping requests and replies going back and forth.
+
+Note, sometimes you may see lots of other stuff, IPv6 router sollicitations, various broadcasts, mDNS, DNS-SD, etc - this is your when your Linux notices the new network interface is up, and starts all sorts of discoveries. With the persistent TAP device, this usually only happens the first time you start the application. Start a new wireshark capture, and start the application again, it should be much cleaner now.
+
+Now you could make some changes to the `main.c` file, and experiment a bit! Keep some statistics of your pings (max, min, avg time). Open a UDP socket, send some stuff to a netcat instance on your linux. Or build a rudimentary port scanner, see what ports are open on your machine.
+
+# picoapp.elf
+
+We include some more advanced examples in the picoTCP source code, as `picoapp.elf`. These are actually intended mainly for our smoke tests (and can be found in our test directory), but they can also be interesting to read or to experiment with, to get to know picoTCP a little better. However, these hide some parts of picoTCP (the `pico_stack_init` is in `test/picoapp.c`, while the actual application you'l be looking at will be in one of the files under `test/examples`), and complicate other matters (each application takes a bunch of parameters from command line, which adds lots of complexity that isn't really interesting).
+
+In this section we explore these applications and explain how they work. Since they require picoapp, the code of these examples can not be run standalone and so are solely to give you some insight in featureset of picoTCP.
 
 The different steps are currently under construction
 
@@ -54,7 +188,7 @@ To work with VDE devices on linux, you'll need a switch first (created in the sh
 
 When looking at the source code of the examples bear in mind they support on **picoapp.c** for basic functionality. To see how the stack is initialized and how the loop is maintained take a closer look at **picoapp.c** as well!
 
-# Ping example analysis
+## Ping example analysis
 This ping example is entirely stand-alone, where the picoTCP instance pings itself.
 Run the example with
 ```
