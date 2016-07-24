@@ -75,11 +75,8 @@ static inline void PICO_IDLE(void)
 }
 ```
 
-Once the architecture-specific file is created, it is possibl to add the architecture-specific support
-to  the
-pico
-config.h
-file,  the  same  way  it  is  done  for  the  existing  architectures,  using  an
+Once the architecture-specific file is created, it is possible to add the architecture-specific support
+to  the pico config.h file,  the  same  way  it  is  done  for  the  existing  architectures,  using  an
 additional preprocessor elif block:
 
 ```C
