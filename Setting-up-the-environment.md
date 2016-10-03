@@ -7,7 +7,7 @@ Please make sure you have the latest version of the following two packages insta
 * check _(to run the unit tests)_
 * vde2, libvdeplug, libpcap _(to run functional tests and examples)_
 
-e.g. for Ubuntu 14.04:
+e.g. for Ubuntu 14.04 and Ubuntu 16.04:
 ```
 $ sudo apt-get install git
 $ sudo apt-get install check
