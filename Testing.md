@@ -3,6 +3,9 @@ We spend a lot of time making sure the code produces reliable software, but donâ
 # Prerequisites
 Ensure that you have read the instructions on [How to set up the environment](Setting-up-the-environment)
 
+Other dependencies:
+* gcc (version >= 4.9)  //needed to run ASAN leak checker
+
 # Unit tests
 To compile and run the unit tests:
 ```
