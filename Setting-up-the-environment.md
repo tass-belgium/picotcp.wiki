@@ -9,6 +9,8 @@ Please make sure you have the latest version of the following two packages insta
 
 e.g. for Ubuntu 14.04 and Ubuntu 16.04:
 ```
+$ sudo apt-get install make
+$ sudo apt-get install gcc
 $ sudo apt-get install git
 $ sudo apt-get install check
 $ sudo apt-get install vde2
