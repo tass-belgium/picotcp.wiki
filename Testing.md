@@ -7,13 +7,9 @@ Other dependencies:
 * gcc (version >= 4.9)  //needed to run ASAN leak checker
 
 # Unit tests
-To compile and run the unit tests on the development branch:
+To compile and run the unit tests:
 ```
 $ make clean; make units UNITS=1 && ./test/units.sh
-```
-On the master branch, for now it's still
-```
-$ make clean; make units ARCH=faulty && ./test/units.sh
 ```
 
 Looking for a guide on how to write new unit tests? See the wiki section [Writing-unit-tests](Writing-unit-tests).
