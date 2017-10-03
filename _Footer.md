@@ -1,2 +1,2 @@
 **Questions or remarks? Please contact us!**  
-info@picotcp.com | [picotcp.com](http://www.picotcp.com) | [Twitter](https://twitter.com/picoTCP) | [Facebook](https://www.facebook.com/picoTCP) 
+picotcp@altran.com | [picotcp.altran.be](http://picotcp.altran.be) | [Twitter](https://twitter.com/picoTCP) | [Facebook](https://www.facebook.com/picoTCP) 
