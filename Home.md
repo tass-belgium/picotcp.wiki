@@ -8,14 +8,13 @@ Do you have 15 minutes to spare, then this is your place to start with picoTCP. 
 # picoTCP on the internet
 
 * User Manual: https://github.com/tass-belgium/picotcp/releases
-* E-Mail: picotcp@altran.com  
+* Issue tracker: https://github.com/tass-belgium/picotcp/issues (for non-commercial support)
+* E-Mail: picotcp.belgium@altran.com (for commercial support)
 * Website: http://picotcp.altran.be  
 * Jenkins: http://162.13.84.104:8080/
 * TICS: http://162.13.112.57:42506/tiobeweb/TICS/TqiDashboard.html
 * GitHub: https://github.com/tass-belgium/picotcp  
-* Latest stable release: https://github.com/tass-belgium/picotcp/releases    
-* Twitter: https://twitter.com/picoTCP   
-* Facebook: https://www.facebook.com/picoTCP  
+* Latest stable release: https://github.com/tass-belgium/picotcp/releases     
 
 ## picoTCP works with
 
