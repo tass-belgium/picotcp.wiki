@@ -3,7 +3,7 @@ We will be showing how to write a very simple Ethernet device driver. To keep th
 
 Before you start, please read the page on the architecture of device drivers first:
 
-[Device Drivers] (Device-Drivers)
+[Device Drivers](Device-Drivers)
 
 # External interface
 A device driver exposes at minimum one API call to the user: The **create** function.
@@ -14,7 +14,7 @@ The amount of parameters may vary, depending on the kind of driver you are writi
 struct pico_device *pico_eth_create(char *name, uint8_t *mac);
 ```
 
-A destroy function is optional, as explained in the [Device Drivers] (Device-Drivers) architecture page.
+A destroy function is optional, as explained in the [Device Drivers](Device-Drivers) architecture page.
 
 ## Device initialization
 
@@ -125,7 +125,7 @@ static int pico_eth_send(struct pico_device *dev, void *buf, int len)
 ```
 
 ### Receiving packets
-For receiving, there are two possibilities: Polling and asynchronous using an interrupt. (See [Device Drivers] (Device-Drivers) architecture page).
+For receiving, there are two possibilities: Polling and asynchronous using an interrupt. (See [Device Drivers](Device-Drivers) architecture page).
 Polling is the simplest case, which we demonstrate here.
 
 Then, there are more possibilities: 
@@ -162,4 +162,4 @@ static int pico_eth_poll(struct pico_device *dev, int loop_score)
 # That's it
 This is all you need to implement a basic device driver.
 
-For more possibilities and more information about the specifics, see the [Device Drivers] (Device-Drivers) architecture page.
+For more possibilities and more information about the specifics, see the [Device Drivers](Device-Drivers) architecture page.
